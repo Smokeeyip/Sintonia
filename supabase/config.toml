@@ -1,0 +1,4 @@
+project_id = "sintonia"
+
+[functions.sintonia-push]
+verify_jwt = false

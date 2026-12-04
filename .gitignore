@@ -1,0 +1,7 @@
+node_modules/
+dist/
+Sintonia-Demonstracao.html
+.env*
+!.env.example
+!.env.push.example
+supabase/.temp/
