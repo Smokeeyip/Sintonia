@@ -15,6 +15,7 @@ const config = {
   url: (process.env.SINTONIA_SUPABASE_URL ?? "").trim(),
   key: (process.env.SINTONIA_SUPABASE_PUBLISHABLE_KEY ?? "").trim(),
   vapid: (process.env.SINTONIA_VAPID_PUBLIC_KEY ?? "").trim(),
+  googleSignIn: process.env.SINTONIA_GOOGLE_SIGN_IN === "true",
 };
 const fonts = [
   ["dm-sans", "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2"],

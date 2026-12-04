@@ -4,7 +4,7 @@ Check-in diário de casal em português do Brasil. A versão conectada usa uma P
 
 ## Como usar depois de publicar
 
-1. Abra o mesmo endereço em cada celular e peça um e-mail de acesso. Abra o link no mesmo navegador em que fez o pedido ou digite o código recebido. No iPhone, prefira códigos para entrar pelo ícone da Tela de Início.
+1. Abra o mesmo endereço em cada celular e escolha **Entrar com Google**, quando habilitado. Para entrar por e-mail, peça uma mensagem de acesso. Abra o link no mesmo navegador em que fez o pedido ou digite o código recebido.
 2. Uma pessoa cria o espaço e compartilha o convite em privado. A outra toca em **Usar convite**. O código funciona uma vez e vence em 24 horas.
 3. Em **Hoje**, salve o check-in. Os controles para compartilhar o estado e o recado começam desligados.
 4. Em **Nós dois**, vocês veem apenas as escolhas em comum, o estado que cada um compartilhou e os sinais que enviaram.
@@ -33,6 +33,12 @@ A publicação Realtime usa somente `public.sintonia_events`. Verifique no paine
 - [Login sem senha por e-mail](https://supabase.com/docs/guides/auth/auth-email-passwordless)
 - [Como configurar SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
 - [RLS no Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
+
+### Ativar a entrada com Google
+
+1. Crie um cliente OAuth do tipo **Aplicativo da Web** na Google Auth Platform. Em **URIs de redirecionamento autorizados**, adicione o callback exibido em **Authentication → Sign In / Providers → Google** no Supabase.
+2. Cadastre o ID e o segredo do cliente somente no provedor Google do Supabase. Configure a URL publicada do Sintonia em **Site URL** e **Redirect URLs**.
+3. Defina a variável pública `SINTONIA_GOOGLE_SIGN_IN` como `true` e execute a publicação. O app usa o fluxo PKCE no mesmo navegador.
 
 ## Ativar Web Push e a rotina de lembretes
 

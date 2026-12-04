@@ -363,6 +363,10 @@ blockquote { border-left: 2px solid var(--strong-line); padding-left: .55rem; }
 .entry-card form, dialog form { display: grid; gap: .78rem; margin-top: 1.1rem; }
 .entry-card form .primary { justify-self: start; }
 .entry-card > .link-button, .entry-card .inline-actions { margin-top: .6rem; }
+.google-sign-in { width: 100%; margin-top: 1rem; }
+.email-sign-in { margin-top: .55rem; }
+.email-sign-in summary { min-height: 44px; padding: .65rem .25rem; color: var(--accent); cursor: pointer; }
+.email-sign-in form { margin-top: .35rem; }
 .entry-art {
   position: absolute; z-index: -1; bottom: -16rem; right: -3rem; color: var(--hero-art); opacity: .13;
   font: 42rem/.8 var(--sans); transform: rotate(-16deg); pointer-events: none;

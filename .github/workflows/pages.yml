@@ -28,6 +28,7 @@ jobs:
           SINTONIA_SUPABASE_URL: ${{ vars.SINTONIA_SUPABASE_URL }}
           SINTONIA_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SINTONIA_SUPABASE_PUBLISHABLE_KEY }}
           SINTONIA_VAPID_PUBLIC_KEY: ${{ vars.SINTONIA_VAPID_PUBLIC_KEY }}
+          SINTONIA_GOOGLE_SIGN_IN: ${{ vars.SINTONIA_GOOGLE_SIGN_IN }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

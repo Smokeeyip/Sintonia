@@ -14,7 +14,8 @@ const state = {
   stage: "loading", session: null, snapshot: null, draft: blankCheckin(), draftDirty: false,
   extraDirty: false, demo: DEMO_BUILD, tab: Object.hasOwn(tabs, query.get("tab")) ? query.get("tab") : "today",
   showSummary: query.get("from") === "summary",
-  email: "", lastEmailAt: 0, pairMode: "create", pairName: "", theme: getTheme(), invite: "",
+  email: "", lastEmailAt: 0, googleSignIn: config.googleSignIn === true,
+  pairMode: "create", pairName: "", theme: getTheme(), invite: "",
   ideaType: "", ideaIndex: 0, wall: [], wallMore: false, install: null, pushEnabled: false,
   vault: null, busy: false,
 };
@@ -172,7 +173,7 @@ async function openSession() {
     newSession = await api.verifyLink(callback).catch(() => null);
   }
   await begin(newSession);
-  if (!newSession) showNotice(serverMessage(new Error("email_link_invalid")), true);
+  if (!newSession) showNotice(serverMessage(new Error("sign_in_incomplete")), true);
 }
 
 function reloadLocked(signal) {
@@ -465,6 +466,7 @@ async function act(name, button) {
       break;
     case "email-reset": state.email = ""; render(); root.querySelector('[name="email"]')?.focus(); break;
     case "resend": await sendEmail(state.email); break;
+    case "google-sign-in": await api.signInWithGoogle(); break;
     case "demo-switch":
       if (state.demo) {
         await begin(api.switchPerson());
