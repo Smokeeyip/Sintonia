@@ -4,7 +4,7 @@ Check-in diário de casal em português do Brasil. A versão conectada usa uma P
 
 ## Como usar depois de publicar
 
-1. Abra o mesmo endereço em cada celular. Cada pessoa entra com seu próprio e-mail e digita o código recebido.
+1. Abra o mesmo endereço em cada celular e peça um e-mail de acesso. Abra o link no mesmo navegador em que fez o pedido ou digite o código recebido. No iPhone, prefira códigos para entrar pelo ícone da Tela de Início.
 2. Uma pessoa cria o espaço e compartilha o convite em privado. A outra toca em **Usar convite**. O código funciona uma vez e vence em 24 horas.
 3. Em **Hoje**, salve o check-in. Os controles para compartilhar o estado e o recado começam desligados.
 4. Em **Nós dois**, vocês veem apenas as escolhas em comum, o estado que cada um compartilhou e os sinais que enviaram.
@@ -19,8 +19,8 @@ O resumo da noite abre **Nós dois**. A tela de bloqueio do sistema recebe uma f
 Use Node.js 22 ou superior para montar o front-end. Use um projeto Supabase próprio para o Sintonia e mantenha só as pessoas que administram o app na equipe do projeto.
 
 1. Crie o projeto, guarde o **Project URL**, o **Project ref** e a **Publishable key**. Deixe a Data API habilitada para `public`. Mantenha `sintonia_private` fora dos schemas expostos.
-2. No painel de **Authentication**, habilite o provedor de e-mail e a confirmação por e-mail. Em **Email Templates**, use o código OTP nos dois modelos, **Confirm sign up** e **Magic link**. Um conteúdo suficiente para ambos é `<p>Seu código do Sintonia é <strong>{{ .Token }}</strong>.</p>`. Configure o SMTP do seu provedor para entregar a caixas de e-mail comuns.
-3. No **URL Configuration**, informe a URL final do Pages como **Site URL**. Execute as migrações na ordem dos nomes. Também é possível colar cada arquivo da pasta `supabase/migrations/` no SQL Editor e executar uma vez em um projeto novo.
+2. No painel de **Authentication**, habilite o provedor de e-mail e a confirmação por e-mail. Os modelos padrão enviam links. Configure o SMTP do seu provedor para entregar a caixas de e-mail comuns. Para enviar códigos, use em **Confirm sign up** e **Magic link** um modelo como `<p>Seu código do Sintonia é <strong>{{ .Token }}</strong>.</p>`.
+3. No **URL Configuration**, informe a URL final do Pages, incluindo a barra no fim, como **Site URL** e **Redirect URL**. Execute as migrações na ordem dos nomes. Também é possível colar cada arquivo da pasta `supabase/migrations/` no SQL Editor e executar uma vez em um projeto novo.
 
 ```bash
 npx supabase login

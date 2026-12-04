@@ -109,10 +109,11 @@ if (demo) {
   const sw = await read("public", "sw.js");
   const buildId = digest(code + sourceHtml + sourceCss + configJs + sw).digest("hex").slice(0, 16);
   await Promise.all([
-    writeFile(path(output, "index.html"), sourceHtml.replace("<!-- APP_CSP -->", csp(policy))),
+    writeFile(path(output, "index.html"), sourceHtml.replace("<!-- APP_CSP -->", csp(policy))
+      .replace('src="./app.js"', 'src="./app.js?v=' + buildId + '"')),
     writeFile(path(output, "config.js"), configJs),
     writeFile(path(output, "app.js"), code),
-    writeFile(path(output, "sw.js"), sw.replace("__BUILD_ID__", buildId)),
+    writeFile(path(output, "sw.js"), sw.replaceAll("__BUILD_ID__", buildId)),
     writeFile(path(output, ".nojekyll"), ""),
   ]);
   console.log(output);

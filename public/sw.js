@@ -2,7 +2,7 @@ const scope = self.registration.scope;
 const cachePrefix = "sintonia:" + new URL(scope).pathname + ":";
 const currentCache = cachePrefix + "__BUILD_ID__";
 const files = [
-  "./index.html", "./config.js", "./app.js", "./styles.css", "./manifest.webmanifest",
+  "./index.html", "./config.js", "./app.js?v=__BUILD_ID__", "./styles.css", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./fonts/dm-sans.woff2", "./fonts/fraunces.woff2",
 ];
 const assetUrls = new Set(files.map((file) => new URL(file, scope).href));

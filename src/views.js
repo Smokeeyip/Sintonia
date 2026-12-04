@@ -79,13 +79,13 @@ export function entryScreen(state) {
   } else {
     const sent = Boolean(state.email);
     body = `<h1>${sent ? "Confira o seu e-mail" : "Um lugar para os dois"}</h1>
-      <p>${sent ? `Digite o código enviado para <strong>${esc(state.email)}</strong>.` : "Entre com seu e-mail para abrir o espaço de vocês."}</p>
+      <p>${sent ? `Enviamos uma mensagem para <strong>${esc(state.email)}</strong>. Abra o link neste mesmo navegador ou digite o código recebido.` : "Entre com seu e-mail para abrir o espaço de vocês."}</p>
       <form data-form="${sent ? "verify" : "email"}">
         ${sent ? textField("Código de acesso", "token", "", 'inputmode="numeric" maxlength="10" pattern="[0-9]{6,10}" autocomplete="one-time-code" required')
           : textField("Seu e-mail", "email", "", 'type="email" autocomplete="email" placeholder="voce@exemplo.com" required')}
-        <button class="primary" type="submit">${sent ? "Entrar" : "Enviar código"}</button>
+        <button class="primary" type="submit">${sent ? "Entrar com código" : "Enviar e-mail de acesso"}</button>
       </form>
-      ${sent ? `<div class="inline-actions"><button class="link-button" type="button" data-action="resend">Reenviar código</button>
+      ${sent ? `<div class="inline-actions"><button class="link-button" type="button" data-action="resend">Reenviar e-mail</button>
         <button class="link-button" type="button" data-action="email-reset">Trocar e-mail</button></div>` : ""}`;
   }
 

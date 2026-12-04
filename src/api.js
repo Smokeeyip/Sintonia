@@ -8,6 +8,7 @@ export function makeApi(config, vault) {
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,
+      flowType: "pkce",
     },
   });
 
@@ -20,7 +21,12 @@ export function makeApi(config, vault) {
   return {
     rpc: (name, params) => result(client.rpc("sintonia_" + name, params)),
     session: async () => (await result(client.auth.getSession())).session,
-    sendCode: (email) => result(client.auth.signInWithOtp({ email })),
+    sendEmail: (email) => result(client.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: new URL("./", location.href).href },
+    })),
+    verifyLink: async (code) =>
+      (await result(client.auth.exchangeCodeForSession(code))).session,
     verifyCode: async (email, token) =>
       (await result(client.auth.verifyOtp({ email, token, type: "email" }))).session,
     signOut: () => result(client.auth.signOut({ scope: "local" })),
@@ -70,6 +76,7 @@ export function serverMessage(error) {
     email_wait: "Aguarde um minuto antes de pedir outro código.",
     network_offline: "Sem conexão no momento. Tente novamente quando a internet voltar.",
     otp_expired: "O código está incorreto ou expirou. Confira o e-mail ou solicite outro.",
+    email_link_invalid: "Peça outro e-mail e abra o link mais recente no mesmo navegador em que fez o pedido.",
     over_email_send_rate_limit: "O envio de códigos está temporariamente limitado. Tente em alguns minutos.",
     over_request_rate_limit: "Muitas tentativas. Aguarde um pouco antes de tentar novamente.",
     email_address_not_authorized: "Este projeto ainda precisa configurar o envio de e-mails.",

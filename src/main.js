@@ -142,6 +142,18 @@ async function begin(session) {
 }
 
 async function openSession() {
+  const url = new URL(location.href);
+  const callback = url.searchParams.get("code");
+  const fragment = new URLSearchParams(url.hash.slice(1));
+  const linkError = ["error", "error_code", "error_description"].some(
+    (key) => url.searchParams.has(key) || fragment.has(key),
+  ) || fragment.has("access_token");
+  if (callback !== null || linkError) {
+    for (const key of ["code", "error", "error_code", "error_description"]) url.searchParams.delete(key);
+    if (linkError) url.hash = "";
+    history.replaceState(history.state, "", url);
+  }
+
   api = makeApi(config, state.vault);
   api.listenForSignOut(() => {
     if (state.session && !state.busy) {
@@ -149,7 +161,18 @@ async function openSession() {
       begin(null).catch(() => {});
     }
   });
-  await begin(await api.session());
+  const existingSession = await api.session();
+  if (existingSession || (callback === null && !linkError)) {
+    await begin(existingSession);
+    return;
+  }
+
+  let newSession = null;
+  if (callback && !linkError) {
+    newSession = await api.verifyLink(callback).catch(() => null);
+  }
+  await begin(newSession);
+  if (!newSession) showNotice(serverMessage(new Error("email_link_invalid")), true);
 }
 
 function reloadLocked(signal) {
@@ -348,12 +371,12 @@ async function sendSignal(kind) {
 
 async function sendEmail(email) {
   if (state.lastEmailAt && Date.now() - state.lastEmailAt < 60_000) throw new Error("email_wait");
-  await api.sendCode(email);
+  await api.sendEmail(email);
   state.lastEmailAt = Date.now();
   state.email = email;
   render();
   root.querySelector('[name="token"]')?.focus();
-  showNotice("Código solicitado.");
+  showNotice("Confira seu e-mail.");
 }
 
 async function changePair(form, joining) {
