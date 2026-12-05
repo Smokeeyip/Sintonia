@@ -504,6 +504,11 @@ async function act(name, button) {
 
 async function submit(name, form) {
   switch (name) {
+    case "access-code": {
+      const session = await api.signInWithAccessCode(form.get("access_code"));
+      await begin(session);
+      break;
+    }
     case "email": await sendEmail(form.get("email").trim()); break;
     case "verify": {
       const session = await api.verifyCode(state.email, form.get("token").trim());

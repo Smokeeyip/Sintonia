@@ -21,6 +21,18 @@ export function makeApi(config, vault) {
   return {
     rpc: (name, params) => result(client.rpc("sintonia_" + name, params)),
     session: async () => (await result(client.auth.getSession())).session,
+    async signInWithAccessCode(input) {
+      const code = input.toLowerCase().replace(/[\s-]/g, "");
+      if (!/^[0-9a-f]{32}$/.test(code)) throw new Error("access_code_format");
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
+      const account = Array.from(new Uint8Array(digest).slice(0, 16), (byte) =>
+        byte.toString(16).padStart(2, "0")).join("");
+      const data = await result(client.auth.signInWithPassword({
+        email: `acesso-${account}@sintonia.invalid`,
+        password: "Sc!1" + code,
+      }));
+      return data.session;
+    },
     signInWithGoogle: () => result(client.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -81,6 +93,8 @@ export function serverMessage(error) {
     invite_invalid: "Código indisponível. Confira com seu par ou peça um novo.",
     invite_wait: "Aguarde 15 minutos antes de tentar outro código.",
     email_wait: "Aguarde um minuto antes de pedir outro código.",
+    access_code_format: "Cole o código pessoal completo para entrar.",
+    invalid_credentials: "Código pessoal inválido. Confira e tente novamente.",
     network_offline: "Sem conexão no momento. Tente novamente quando a internet voltar.",
     otp_expired: "O código está incorreto ou expirou. Confira o e-mail ou solicite outro.",
     sign_in_incomplete: "Não foi possível concluir a entrada. Tente novamente no mesmo navegador.",

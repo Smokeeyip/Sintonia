@@ -83,12 +83,15 @@ export function entryScreen(state) {
         : textField("Seu e-mail", "email", "", 'type="email" autocomplete="email" placeholder="voce@exemplo.com" required')}
       <button class="primary" type="submit">${sent ? "Entrar com código" : "Enviar e-mail de acesso"}</button>
     </form>`;
+    const accessForm = `<form data-form="access-code">
+      ${textField("Código pessoal", "access_code", "", 'type="password" maxlength="64" autocomplete="current-password" spellcheck="false" required')}
+      <button class="primary" type="submit">Entrar</button>
+    </form>`;
     body = `<h1>${sent ? "Confira o seu e-mail" : "Um lugar para os dois"}</h1>
-      <p>${sent ? `Enviamos uma mensagem para <strong>${esc(state.email)}</strong>. Abra o link neste mesmo navegador ou digite o código recebido.` : "Entre para abrir o espaço de vocês."}</p>
-      ${state.googleSignIn && !sent
-        ? `<button class="primary google-sign-in" type="button" data-action="google-sign-in">Entrar com Google</button>
-          <details class="email-sign-in"><summary>Entrar por e-mail</summary>${emailForm}</details>`
-        : emailForm}
+      <p>${sent ? `Enviamos uma mensagem para <strong>${esc(state.email)}</strong>. Abra o link neste mesmo navegador ou digite o código recebido.` : "Use seu código pessoal para abrir o espaço de vocês."}</p>
+      ${sent ? emailForm : `${accessForm}
+        ${state.googleSignIn ? '<button class="primary google-sign-in" type="button" data-action="google-sign-in">Entrar com Google</button>' : ""}
+        <details class="email-sign-in"><summary>Entrar por e-mail</summary>${emailForm}</details>`}
       ${sent ? `<div class="inline-actions"><button class="link-button" type="button" data-action="resend">Reenviar e-mail</button>
         <button class="link-button" type="button" data-action="email-reset">Trocar e-mail</button></div>` : ""}`;
   }

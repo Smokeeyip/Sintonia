@@ -4,7 +4,7 @@ Check-in diário de casal em português do Brasil. A versão conectada usa uma P
 
 ## Como usar depois de publicar
 
-1. Abra o mesmo endereço em cada celular e escolha **Entrar com Google**, quando habilitado. Para entrar por e-mail, peça uma mensagem de acesso. Abra o link no mesmo navegador em que fez o pedido ou digite o código recebido.
+1. Abra o mesmo endereço em cada celular. Use o código pessoal que cada pessoa recebeu, escolha **Entrar com Google** quando habilitado ou peça uma mensagem de acesso por e-mail. Guarde o código pessoal em local seguro para usar ao trocar de aparelho.
 2. Uma pessoa cria o espaço e compartilha o convite em privado. A outra toca em **Usar convite**. O código funciona uma vez e vence em 24 horas.
 3. Em **Hoje**, salve o check-in. Os controles para compartilhar o estado e o recado começam desligados.
 4. Em **Nós dois**, vocês veem apenas as escolhas em comum, o estado que cada um compartilhou e os sinais que enviaram.
